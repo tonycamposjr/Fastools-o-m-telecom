@@ -772,8 +772,8 @@ html[data-skin="bauhaus"] .fx-main {
 /* Hero */
 html[data-skin="bauhaus"] .fx-hero {
   margin-inline: calc(-1 * clamp(16px, 2.4vw, 42px));
-  padding: clamp(28px, 6vh, 56px) clamp(16px, 2.4vw, 42px) clamp(18px, 3vh, 28px);
-  min-height: clamp(210px, 32vh, 300px);
+  padding: clamp(17px, 3.6vh, 34px) clamp(16px, 2.4vw, 42px) clamp(11px, 1.8vh, 17px);
+  min-height: clamp(126px, 19.2vh, 180px);
   background: #141a24;
   border-bottom: 1px solid var(--fx-line);
   color: #f4f0e6;
@@ -793,37 +793,37 @@ html[data-skin="bauhaus"] .fx-hero-copy {
 
 html[data-skin="bauhaus"] .fx-flags {
   display: flex;
-  gap: 12px;
-  margin-bottom: clamp(10px, 2vh, 20px);
+  gap: 8px;
+  margin-bottom: clamp(6px, 1.2vh, 12px);
 }
 
 html[data-skin="bauhaus"] .fx-flags i {
   display: block;
-  height: 14px;
+  height: 9px;
 }
 
 html[data-skin="bauhaus"] .fx-flags i:first-child {
-  width: 88px;
+  width: 53px;
   background: var(--fx-blue);
 }
 
 html[data-skin="bauhaus"] .fx-flags i:last-child {
-  width: 74px;
+  width: 44px;
   background: var(--fx-red);
 }
 
 html[data-skin="bauhaus"] .fx-hero-copy h2 {
-  font-size: clamp(32px, 4.4vw, 66px);
+  font-size: clamp(20px, 2.6vw, 40px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.05;
   color: #f4f0e6;
 }
 
 html[data-skin="bauhaus"] .fx-hero-copy p {
-  margin-top: clamp(10px, 1.6vh, 18px);
-  padding-top: clamp(10px, 1.4vh, 16px);
+  margin-top: clamp(6px, 1vh, 11px);
+  padding-top: clamp(6px, 0.8vh, 10px);
   position: relative;
-  font-size: clamp(14px, 1.3vw, 20px);
+  font-size: clamp(12px, 0.9vw, 15px);
   color: #e6e0d2;
 }
 
@@ -832,18 +832,18 @@ html[data-skin="bauhaus"] .fx-hero-copy p::before {
   position: absolute;
   top: 0;
   left: 0;
-  width: 74px;
+  width: 44px;
   height: 1px;
   background: #8e97a5;
 }
 
 html[data-skin="bauhaus"] .fx-hero .fx-pill {
   position: absolute;
-  top: clamp(18px, 3vh, 30px);
+  top: clamp(10px, 1.8vh, 18px);
   right: clamp(16px, 2.4vw, 42px);
   z-index: 3;
-  padding: 14px 24px;
-  border-radius: 40px 0 0 40px;
+  padding: 8px 16px;
+  font-size: 13px;
   border-radius: 999px;
   background: #11161f;
 }

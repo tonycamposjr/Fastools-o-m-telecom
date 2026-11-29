@@ -85,17 +85,17 @@ function Tower({ x, y, h, w }: { x: number; y: number; h: number; w: number }) {
 
 function ArtBauhaus() {
   return (
-    <svg className="fx-art fx-art--bauhaus" viewBox="0 0 730 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="730" height="292" fill="#1d2431" />
-      <rect x="0" y="0" width="205" height="140" fill="#6f7886" />
-      <path d="M0 292 V220 A110 110 0 0 1 110 140 H205 V292Z" fill="#1d2431" />
-      <rect x="205" y="0" width="318" height="292" fill="#e6e0d2" />
-      <circle cx="262" cy="190" r="128" fill="#f2b21b" />
-      <rect x="523" y="106" width="207" height="186" fill="#d93a2b" />
-      <path d="M730 292 V190 A110 110 0 0 0 620 292Z" fill="#1d2431" />
-      <circle cx="140" cy="260" r="210" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
+    <svg className="fx-art fx-art--bauhaus" viewBox="0 0 730 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="730" height="175" fill="#1d2431" />
+      <rect x="0" y="0" width="205" height="84" fill="#6f7886" />
+      <path d="M0 175 V132 A66 66 0 0 1 66 84 H205 V175Z" fill="#1d2431" />
+      <rect x="205" y="0" width="318" height="175" fill="#e6e0d2" />
+      <circle cx="262" cy="114" r="77" fill="#f2b21b" />
+      <rect x="523" y="64" width="207" height="111" fill="#d93a2b" />
+      <path d="M730 175 V114 A66 66 0 0 0 664 175Z" fill="#1d2431" />
+      <circle cx="140" cy="156" r="126" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
       <g stroke="#1b1f27" fill="none" strokeLinecap="round">
-        <Tower x={405} y={46} h={246} w={150} />
+        <Tower x={405} y={28} h={147} w={90} />
       </g>
     </svg>
   );
