@@ -523,7 +523,7 @@ html[data-skin="tecnico"] .fx-art--bauhaus {
 /* ---- Sistemas integrados ---- */
 .fx-systems {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 1.4vw, 18px);
 }
 

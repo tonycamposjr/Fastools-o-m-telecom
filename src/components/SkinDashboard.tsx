@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { ToolDef } from '../types';
-import vivoLogo from '../assets/logo-vivo.svg?inline';
 import { applyMotionPref, readMotionPref, type MotionPref } from '../lib/motion';
 
 export type Skin = 'bauhaus' | 'tecnico';
@@ -27,7 +26,6 @@ interface Props {
   onToggleTheme: () => void;
   onOpenTool: (id: string) => void;
   onToggleFav: (id: string) => void;
-  onOpenSigitm: () => void;
 }
 
 /** Descrições curtas exibidas nos cartões (as longas continuam nos tooltips/aria-label). */
@@ -158,7 +156,7 @@ function formatNow(d: Date) {
 export default function SkinDashboard(props: Props) {
   const {
     tools, favorites, usage, isOnline, isAdmin, version, buildTime, skin, theme,
-    onSkin, onToggleTheme, onOpenTool, onToggleFav, onOpenSigitm,
+    onSkin, onToggleTheme, onOpenTool, onToggleFav,
   } = props;
 
   const [filter, setFilter] = useState<Filter>('all');
@@ -231,14 +229,8 @@ export default function SkinDashboard(props: Props) {
           ))}
         </nav>
 
-        <div className="fx-side-foot">
-          <span
-            className="fx-vivo"
-            role="img"
-            aria-label="Vivo"
-            style={{ WebkitMaskImage: `url("${vivoLogo}")`, maskImage: `url("${vivoLogo}")` }}
-          />
-          <small className="fx-only-tecnico">Conectados<br />por um Brasil melhor</small>
+        <div className="fx-side-foot fx-only-tecnico">
+          <small>Conectados<br />por um Brasil melhor</small>
         </div>
         <div className="fx-side-shapes fx-only-bauhaus" aria-hidden="true"><i></i><i></i></div>
       </aside>
@@ -359,26 +351,6 @@ export default function SkinDashboard(props: Props) {
             <span>Sistemas integrados</span>
           </h3>
           <div className="fx-systems">
-            <div
-              className="fx-sigitm"
-              role="button"
-              tabIndex={0}
-              aria-label="SIGITM — Sistema de Gestão de TI Vivo. Abre em janela dedicada."
-              onClick={onOpenSigitm}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onOpenSigitm();
-                }
-              }}
-            >
-              <i className="fas fa-briefcase fx-sigitm-icon" aria-hidden="true"></i>
-              <div>
-                <b>SIGITM</b>
-                <span>Sistema de gestão de TI da Vivo</span>
-              </div>
-              <span className="fx-go" aria-hidden="true"><i className="fas fa-arrow-right"></i></span>
-            </div>
             <div className="fx-info">
               <i className="fas fa-circle-info" aria-hidden="true"></i>
               <div>

@@ -425,31 +425,6 @@ export default function App() {
     return TOOLS.indexOf(a) - TOOLS.indexOf(b);
   });
 
-  // SIGITM: no app desktop roda embutido em view nativa (sem iframe);
-  // no site, abre em janela dedicada (o servidor bloqueia iframe).
-  const openSigitm = () => {
-    if (window.fastoolsDesktop?.isDesktop) {
-      handleTabChange('sigitm');
-      return;
-    }
-
-    const w = 1280;
-    const h = 860;
-    const left = Math.max(0, Math.round((window.screen.width - w) / 2));
-    const top = Math.max(0, Math.round((window.screen.height - h) / 2));
-    const win = window.open(
-      'https://sigitm.vivo.com.br/app/app.jsp',
-      'sigitm',
-      `popup=yes,width=${w},height=${h},left=${left},top=${top}`
-    );
-    if (!win) {
-      showToast('O navegador bloqueou a janela do SIGITM. Permita pop-ups para este site.', 'error');
-    } else {
-      win.focus();
-      showToast('SIGITM aberto em janela dedicada.', 'success');
-    }
-  };
-
   // Native back handler for back-to-dashboard button
   const handleBackNavigation = () => {
     if (window.history.state && window.history.length > 1) {
@@ -676,7 +651,6 @@ export default function App() {
             onToggleTheme={handleToggleTheme}
             onOpenTool={handleTabChange}
             onToggleFav={toggleFavorite}
-            onOpenSigitm={openSigitm}
           />
         ) : (
           <>
