@@ -257,13 +257,9 @@ function SigitmHost() {
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [skin, setSkin] = useState<Skin>(() => {
-    try {
-      return localStorage.getItem('skin') === 'bauhaus' ? 'bauhaus' : 'tecnico';
-    } catch {
-      return 'tecnico';
-    }
-  });
+  // O app sempre inicia no estilo Bauhaus (padrão). O usuário pode alternar
+  // para Técnico durante o uso, mas ao reabrir volta para Bauhaus.
+  const [skin, setSkin] = useState<Skin>('bauhaus');
   const isOnline = useOnlineStatus();
 
   // Painel vivo: uso por ferramenta + favoritos + paleta de comandos + dialog de confirmação

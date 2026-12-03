@@ -32,6 +32,24 @@ let win = null;
 let sigitmView = null;
 let staticServer = null;
 
+/** Aceita apenas URLs http(s) bem formadas. */
+function isWebUrl(url) {
+  try {
+    const { protocol } = new URL(url);
+    return protocol === 'https:' || protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function sameOrigin(a, b) {
+  try {
+    return new URL(a).origin === new URL(b).origin;
+  } catch {
+    return false;
+  }
+}
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -140,12 +158,12 @@ function ensureSigitmView() {
 
   // Popups do SIGITM (relatorios etc.) abrem na propria view, nunca no navegador
   wc.setWindowOpenHandler(({ url }) => {
-    if (/^https?:/i.test(url)) wc.loadURL(url).catch(() => {});
+    if (isWebUrl(url)) wc.loadURL(url).catch(() => {});
     return { action: 'deny' };
   });
 
   wc.on('will-navigate', (event, url) => {
-    if (!/^https?:/i.test(url)) event.preventDefault();
+    if (!isWebUrl(url)) event.preventDefault();
   });
 
   wc.loadURL(SIGITM_URL).catch(() => {
@@ -203,9 +221,18 @@ function createWindow(appUrl) {
   });
 
   // Links externos abertos pelo Fastools vao para o navegador padrao
+  // (somente http/https: bloqueia file:, javascript:, protocolos customizados etc.)
   win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url).catch(() => {});
+    if (isWebUrl(url)) shell.openExternal(url).catch(() => {});
     return { action: 'deny' };
+  });
+
+  // A janela principal nunca sai da origem do Fastools; links externos vao
+  // para o navegador padrao em vez de substituir o app.
+  win.webContents.on('will-navigate', (event, url) => {
+    if (sameOrigin(url, appUrl)) return;
+    event.preventDefault();
+    if (isWebUrl(url)) shell.openExternal(url).catch(() => {});
   });
 
   win.on('closed', () => {

@@ -1092,23 +1092,27 @@ export default function OtdrModule({ user }: { user: AuthUser | null }) {
     showToast('Tabela de eventos exportada em CSV.', 'info');
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (!trace) return;
-    const jsPDF = (window as any).jspdf?.jsPDF;
-    const html2canvas = (window as any).html2canvas;
 
-    if (!jsPDF || !html2canvas) {
-      showToast('Bibliotecas de PDF carregando. Você também pode clicar em "Gerar Relatório Impresso" para salvar como PDF.', 'info');
+    setLoading(true);
+    // Bibliotecas de PDF do próprio bundle (npm), carregadas sob demanda
+    let jsPDF: typeof import('jspdf').jsPDF;
+    let html2canvas: typeof import('html2canvas').default;
+    try {
+      [{ jsPDF }, { default: html2canvas }] = await Promise.all([import('jspdf'), import('html2canvas')]);
+    } catch {
+      setLoading(false);
+      showToast('Não foi possível carregar o gerador de PDF. Utilize "Gerar Relatório Impresso".', 'error');
       return;
     }
 
-    setLoading(true);
     const holder = document.createElement('div');
     holder.style.cssText = 'position:fixed; left:-9999px; top:0; width:760px; background:#fff; color:#1B2237; font-family:Arial,sans-serif; padding:28px; box-sizing:border-box';
     holder.innerHTML = buildReportBodyHtml();
     document.body.appendChild(holder);
 
-    html2canvas(holder, { scale: 2, backgroundColor: '#ffffff' }).then((canvas: any) => {
+    html2canvas(holder, { scale: 2, backgroundColor: '#ffffff' }).then((canvas) => {
       document.body.removeChild(holder);
       const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
       const pageW = pdf.internal.pageSize.getWidth();
@@ -1132,7 +1136,7 @@ export default function OtdrModule({ user }: { user: AuthUser | null }) {
       pdf.save((currentFile ? currentFile.name.replace(/\.sor$/i, '') : 'relatorio_otdr') + '.pdf');
       setLoading(false);
       showToast('Arquivo PDF baixado com sucesso!', 'success');
-    }).catch((err: any) => {
+    }).catch(() => {
       if (holder.parentNode) document.body.removeChild(holder);
       setLoading(false);
       showToast('Erro ao renderizar PDF. Utilize "Gerar Relatório Impresso".', 'error');

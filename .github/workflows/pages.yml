@@ -18,7 +18,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            magic-local/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Teste CSV (round-trip)
+        run: npm test
+      - name: Testes do backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
+      - name: Testes do magic-local
+        working-directory: magic-local
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +55,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit
       - run: npx vite build --base=/Fastools-o-m-telecom/
       - uses: actions/upload-pages-artifact@v3
         with:
