@@ -103,140 +103,58 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
     }
   };
 
-  const inputStyle = (filled: boolean): React.CSSProperties => ({
-    width: '100%',
-    boxSizing: 'border-box',
-    padding: '12px 14px',
-    borderRadius: '12px',
-    border: '1px solid rgba(90,105,135,0.35)',
-    fontSize: '15px',
-    fontFamily: 'inherit',
-    background: filled ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.55)',
-    color: '#20304c',
-    outline: 'none',
-  });
-
-  const labelStyle: React.CSSProperties = {
-    display: 'block',
-    margin: '0 0 6px 2px',
-    fontSize: '12.5px',
-    fontWeight: 800,
-    letterSpacing: '0.01em',
-    color: '#3c4f6e',
-  };
-
   return (
-    <div
-      style={{
-        minHeight: '100dvh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-        background: 'linear-gradient(135deg, #dfe6ef 0%, #cbd6e4 45%, #b8c6d8 100%)',
-      }}
-    >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '430px',
-          background: 'linear-gradient(180deg, #f4f6fb, #e6ebf3)',
-          border: '1px solid rgba(90,105,135,0.35)',
-          borderRadius: '20px',
-          boxShadow: '0 22px 55px rgba(15,25,45,0.28), inset 0 1px 0 rgba(255,255,255,0.85)',
-          padding: '24px 24px 18px',
-        }}
-      >
+    <div className="auth-screen">
+      <div className="auth-card">
         {/* Cabeçalho */}
-        <div style={{ textAlign: 'center', marginBottom: '14px' }}>
-          <div
-            style={{
-              width: '54px',
-              height: '54px',
-              margin: '0 auto 10px',
-              borderRadius: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'linear-gradient(160deg, #5b8def, #2f5fdb)',
-              color: '#fff',
-              fontSize: '24px',
-              boxShadow: '0 4px 10px rgba(47,111,219,0.4), inset 0 1px 0 rgba(255,255,255,0.35)',
-            }}
-          >
+        <div className="auth-header">
+          <div className="auth-logo-well">
             <i className="fas fa-network-wired"></i>
           </div>
-          <h1 style={{ margin: 0, fontSize: '19px', color: '#20304c' }}>Central de Campo</h1>
-          <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#5a6c8c' }}>
-            Rede &amp; OTDR · v4.0
-          </p>
+          <h1>Central de Campo</h1>
+          <p>Rede &amp; OTDR · v4.0</p>
         </div>
 
         {/* Seletor: já tenho conta / criar conta */}
-        <div
-          style={{
-            display: 'flex',
-            marginBottom: '16px',
-            border: '1px solid rgba(90,105,135,0.35)',
-            borderRadius: '12px',
-            overflow: 'hidden',
-            background: 'rgba(255,255,255,0.45)',
-          }}
-          role="tablist"
-        >
+        <div className="auth-tabs" role="tablist">
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 'login'}
+            className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
             onClick={() => switchMode('login')}
-            style={{
-              flex: 1,
-              padding: '9px 0',
-              fontSize: '13px',
-              fontWeight: 800,
-              border: 'none',
-              cursor: 'pointer',
-              background: mode === 'login' ? 'linear-gradient(160deg, #5b8def, #2f5fdb)' : 'transparent',
-              color: mode === 'login' ? '#fff' : '#46577a',
-            }}
           >
             Já tenho conta
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 'register'}
+            className={`auth-tab is-register ${mode === 'register' ? 'active' : ''}`}
             onClick={() => switchMode('register')}
-            style={{
-              flex: 1,
-              padding: '9px 0',
-              fontSize: '13px',
-              fontWeight: 800,
-              border: 'none',
-              borderLeft: '1px solid rgba(90,105,135,0.25)',
-              cursor: 'pointer',
-              background: mode === 'register' ? 'linear-gradient(160deg, #16a34a, #15803d)' : 'transparent',
-              color: mode === 'register' ? '#fff' : '#46577a',
-            }}
           >
             Criar conta
           </button>
         </div>
 
-        <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '13px' }} noValidate>
+        <form onSubmit={submit} className="auth-form" noValidate>
           {/* Usuário */}
           <div>
-            <label htmlFor="auth-username" style={labelStyle}>
+            <label htmlFor="auth-username" className="auth-label">
               Usuário
             </label>
             <input
               id="auth-username"
               type="text"
+              className="auth-input"
               placeholder="ex.: antonio.silva ou 80654158"
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              style={inputStyle(!!username)}
               disabled={busy}
             />
             {mode === 'register' && (
-              <div style={{ margin: '5px 0 0 2px', fontSize: '11.5px', color: '#7182a2' }}>
+              <div className="auth-hint">
                 3–32 caracteres · letras, números, . _ -
               </div>
             )}
@@ -245,17 +163,17 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
           {/* Nome (apenas cadastro) */}
           {mode === 'register' && (
             <div>
-              <label htmlFor="auth-name" style={labelStyle}>
+              <label htmlFor="auth-name" className="auth-label">
                 Seu nome <span style={{ fontWeight: 600, opacity: 0.7 }}>(opcional)</span>
               </label>
               <input
                 id="auth-name"
                 type="text"
+                className="auth-input"
                 placeholder="ex.: Antonio Silva"
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={inputStyle(!!name)}
                 disabled={busy}
               />
             </div>
@@ -263,35 +181,25 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
 
           {/* Senha */}
           <div>
-            <label htmlFor="auth-password" style={labelStyle}>
+            <label htmlFor="auth-password" className="auth-label">
               {mode === 'register' ? 'Senha (mínimo 8 caracteres)' : 'Senha'}
             </label>
-            <div style={{ position: 'relative' }}>
+            <div className="auth-pw-wrap">
               <input
                 id="auth-password"
                 type={showPw ? 'text' : 'password'}
+                className="auth-input auth-input--pw"
                 placeholder="digite sua senha"
                 autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                style={{ ...inputStyle(!!password), paddingRight: '40px' }}
                 disabled={busy}
               />
               <button
                 type="button"
+                className="auth-pw-toggle"
                 aria-label={showPw ? 'Ocultar senha' : 'Mostrar senha'}
                 onClick={() => setShowPw((v) => !v)}
-                style={{
-                  position: 'absolute',
-                  right: '8px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#7182a2',
-                  cursor: 'pointer',
-                  padding: '6px',
-                }}
                 tabIndex={-1}
               >
                 <i className={`fas ${showPw ? 'fa-eye-slash' : 'fa-eye'}`}></i>
@@ -302,20 +210,20 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
           {/* Confirmar senha (apenas cadastro) */}
           {mode === 'register' && (
             <div>
-              <label htmlFor="auth-confirm" style={labelStyle}>
+              <label htmlFor="auth-confirm" className="auth-label">
                 Repita a senha
               </label>
               <input
                 id="auth-confirm"
                 type={showPw ? 'text' : 'password'}
+                className="auth-input"
                 placeholder="digite a mesma senha de novo"
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
-                style={inputStyle(!!confirm)}
                 disabled={busy}
               />
-              <div style={{ margin: '5px 0 0 2px', fontSize: '11.5px', color: '#7182a2' }}>
+              <div className="auth-hint">
                 Digite a mesma senha novamente para evitar erro de digitação.
               </div>
             </div>
@@ -323,21 +231,13 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
 
           {/* Erro */}
           {error && (
-            <div
-              style={{
-                background: 'rgba(220,60,60,0.10)',
-                border: '1px solid rgba(220,60,60,0.4)',
-                borderRadius: '10px',
-                padding: '10px 12px',
-                fontSize: '13px',
-              }}
-            >
-              <div style={{ color: '#a32626', fontWeight: 700 }}>
+            <div className="auth-error" role="alert">
+              <div className="auth-error-title">
                 <i className="fas fa-exclamation-circle" style={{ marginRight: '6px' }}></i>
                 {error}
               </div>
               {errorHint && (
-                <div style={{ marginTop: '3px', color: '#7a4a4a', fontSize: '12px' }}>{errorHint}</div>
+                <div className="auth-error-hint">{errorHint}</div>
               )}
             </div>
           )}
@@ -346,25 +246,12 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
           <button
             type="submit"
             disabled={busy}
-            style={{
-              padding: '12px 0',
-              fontSize: '15px',
-              fontWeight: 800,
-              border: '1px solid rgba(90,105,135,0.4)',
-              borderRadius: '12px',
-              cursor: busy ? 'wait' : 'pointer',
-              background:
-                mode === 'login'
-                  ? 'linear-gradient(160deg, #5b8def, #2f5fdb)'
-                  : 'linear-gradient(160deg, #22c55e, #16a34a)',
-              color: '#fff',
-              boxShadow: '0 4px 10px rgba(47,111,219,0.35), inset 0 1px 0 rgba(255,255,255,0.35)',
-              opacity: busy ? 0.7 : 1,
-            }}
+            className={`auth-submit ${mode === 'register' ? 'is-register' : ''}`}
+            style={{ opacity: busy ? 0.7 : 1, cursor: busy ? 'wait' : 'pointer' }}
           >
             {busy ? (
               <>
-                <i className="fas fa-spinner" style={{ marginRight: '8px' }}></i>
+                <i className="fas fa-spinner fa-spin" style={{ marginRight: '8px' }}></i>
                 Verificando...
               </>
             ) : mode === 'login' ? (
@@ -376,27 +263,15 @@ export default function AuthScreen({ onAuthed, onBack }: Props) {
         </form>
 
         {/* Rodapé */}
-        <p style={{ margin: '12px 0 0', fontSize: '11.5px', color: '#7182a2', textAlign: 'center' }}>
+        <p className="auth-foot">
           Esqueceu a senha? O <strong>administrador</strong> pode redefini-la pelo painel.
           <br />
           Sua senha é guardada como hash no servidor — nunca em texto.
         </p>
         {onBack && (
-          <p style={{ margin: '16px 0 0', textAlign: 'center' }}>
-            <button
-              onClick={onBack}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#2f5fdb',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: 700,
-                fontFamily: 'inherit',
-                textDecoration: 'underline',
-              }}
-            >
-              ← Continuar sem conta (Modo Local)
+          <p className="auth-back-wrap">
+            <button type="button" onClick={onBack} className="auth-back-btn">
+              <i className="fas fa-arrow-left" aria-hidden="true"></i> Continuar sem conta (Modo Local)
             </button>
           </p>
         )}

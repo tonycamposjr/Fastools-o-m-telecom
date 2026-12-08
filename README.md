@@ -5,10 +5,12 @@ Projeto único que integra as **duas ferramentas** em um só app:
 1. **Sistema Unificado de Ferramentas de Rede** (base v3.1 — 10 utilitários)
 2. **Leitor OTDR — Análise SOR** (módulo completo de leitura/analise de traços `.SOR`)
 
-Visual **neumórfico + glassmorphism** ("vidrofosco") permanente: superfícies translúcidas com blur,
-sombras suaves de dupla luz, modo claro/escuro, e layout **responsivo para celular** com
-barra de navegação inferior. O acabamento em vidro agora é fixo (sem alternância); o botão
-**tema claro/escuro** continua disponível na barra de controles.
+Sistema de **3 estilos visuais alternáveis** (`data-skin` em `src/skins.css`), todos com suporte completo a **tema claro e escuro**:
+- **Neumorphism (padrão)**: Soft UI monolítico com superfícies esculpidas, elevação convexa de dupla luz e cavidades em baixo-relevo (debossed wells).
+- **Bauhaus**: geometria ortogonal, blocos primários (azul, vermelho, amarelo) e cartões alternados.
+- **Técnico**: painel de instrumento em aço escovado, parafusos, LEDs e teclas em relevo.
+
+A troca entre estilos está disponível pelo botão de **paleta** na barra de controles e em **Configurações → Aparência**, com persistência em `localStorage('skin')`.
 
 ---
 
@@ -185,7 +187,9 @@ desktop/             # Fastools Desktop com SIGITM em WebContentsView nativa
 src/
   App.tsx            # Shell: painel, abas, tema, navegação + gate de autenticação
   index.css          # Base de layout herdada do sistema de rede (estrutura, grids, mídia queries)
-  skeuo.css          # TEMA SKEUOMÓRFICO: tokens de materiais, relevos, LEDs, claro/escuro, módulo OTDR
+  skeuo.css          # Camada base de componentes, responsividade full-width e módulo OTDR
+  skins.css          # ESTILOS ALTERNÁVEIS: Neumorphism (padrão), Bauhaus e Técnico (claro/escuro)
+  motion.css         # Camada aditiva de animações e View Transitions
   components/        # 12 ferramentas de rede + AuthScreen (login/cadastro) + AdminTab (painel admin)
   otdr/
     sor.ts           # Parser binário .SOR + tipos + helpers (fidelidade bit a bit com o original)

@@ -4,7 +4,7 @@ import AdminTab from './components/AdminTab';
 import ErrorBoundary from './components/ErrorBoundary';
 import ConfirmDialog from './components/ConfirmDialog';
 import CommandPalette from './components/CommandPalette';
-import SkinDashboard, { type Skin } from './components/SkinDashboard';
+import SkinDashboard, { SKIN_LABELS, type Skin } from './components/SkinDashboard';
 import * as api from './lib/api';
 import type { AuthUser } from './lib/api';
 import type { ToolDef } from './types';
@@ -257,9 +257,18 @@ function SigitmHost() {
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  // O app sempre inicia no estilo Bauhaus (padrão). O usuário pode alternar
-  // para Técnico durante o uso, mas ao reabrir volta para Bauhaus.
-  const [skin, setSkin] = useState<Skin>('bauhaus');
+  // Estilo visual padrão é Neumorphism; respeita escolha salva em localStorage('skin')
+  const [skin, setSkin] = useState<Skin>(() => {
+    try {
+      const saved = localStorage.getItem('skin');
+      if (saved === 'neumorphism' || saved === 'bauhaus' || saved === 'tecnico') {
+        return saved;
+      }
+    } catch {
+      /* localStorage indisponível */
+    }
+    return 'neumorphism';
+  });
   const isOnline = useOnlineStatus();
 
   // Painel vivo: uso por ferramenta + favoritos + paleta de comandos + dialog de confirmação
@@ -356,7 +365,12 @@ export default function App() {
     }
   }, [skin]);
 
-  const handleToggleSkin = () => setSkin((s) => (s === 'bauhaus' ? 'tecnico' : 'bauhaus'));
+  const handleToggleSkin = () => {
+    const order: Skin[] = ['neumorphism', 'bauhaus', 'tecnico'];
+    const next = order[(order.indexOf(skin) + 1) % order.length];
+    setSkin(next);
+    showToast(`Estilo alterado para ${SKIN_LABELS[next]}`, 'info');
+  };
 
   // Update theme and persist
   const handleToggleTheme = () => {
@@ -546,8 +560,8 @@ export default function App() {
             <button
               className="theme-toggle fx-skin-toggle"
               onClick={handleToggleSkin}
-              title={`Estilo: ${skin === 'bauhaus' ? 'Bauhaus' : 'Técnico'} (clique para alternar)`}
-              aria-label="Alternar estilo visual entre Bauhaus e Técnico"
+              title={`Estilo: ${SKIN_LABELS[skin]} (clique para alternar)`}
+              aria-label={`Alternar estilo visual (atual: ${SKIN_LABELS[skin]})`}
             >
               <i className="fas fa-palette"></i>
             </button>
@@ -563,19 +577,9 @@ export default function App() {
 
             {/* Conta autenticada (ou Modo Local sem servidor) */}
             {user ? (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '2px 6px 2px 10px',
-                  borderRadius: '12px',
-                  border: '1px solid var(--border, rgba(90,105,135,0.3))',
-                  background: 'var(--panel, rgba(255,255,255,0.5))',
-                }}
-              >
+              <div className="account-chip">
                 <i className={user.role === 'admin' ? 'fas fa-user-shield' : 'fas fa-user-circle'} style={{ color: 'var(--accent, #2f5fdb)' }}></i>
-                <span style={{ fontSize: '11px', fontWeight: 700 }}>
+                <span className="account-chip-label">
                   {user.name || user.username}
                   {user.role === 'admin' && <span style={{ fontSize: '10px', opacity: 0.7 }}> · admin</span>}
                 </span>
@@ -583,50 +587,22 @@ export default function App() {
                   onClick={handleAccountLogout}
                   title="Encerrar sessão"
                   aria-label="Sair"
-                  style={{
-                    border: '1px solid rgba(200,60,60,0.4)',
-                    background: 'rgba(200,60,60,0.08)',
-                    color: '#a32626',
-                    borderRadius: '9px',
-                    padding: '2px 6px',
-                    fontSize: '10.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
+                  className="account-chip-btn account-chip-btn--danger"
                 >
                   Sair
                 </button>
               </div>
             ) : (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '2px 6px 2px 10px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(249,152,31,0.5)',
-                  background: 'rgba(249,152,31,0.10)',
-                }}
+                className="account-chip account-chip--local"
                 title="Sem conexão com o servidor: histórico e dados ficam neste dispositivo. A sincronização volta quando o servidor estiver no ar."
               >
-                <i className="fas fa-plug" style={{ color: '#f97316' }}></i>
-                <span style={{ fontSize: '11px', fontWeight: 700 }}>Modo Local (sem servidor)</span>
+                <i className="fas fa-plug" style={{ color: 'var(--warning, #f97316)' }}></i>
+                <span className="account-chip-label">Modo Local (sem servidor)</span>
                 <button
                   onClick={() => setLocalMode(false)}
                   title="Tentar acessar o servidor"
-                  style={{
-                    border: '1px solid rgba(47,111,219,0.4)',
-                    background: 'rgba(47,111,219,0.10)',
-                    color: 'var(--accent, #2f5fdb)',
-                    borderRadius: '9px',
-                    padding: '2px 6px',
-                    fontSize: '10.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
+                  className="account-chip-btn account-chip-btn--primary"
                 >
                   Entrar
                 </button>

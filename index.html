@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sk-skin">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <title>Central de Campo — Rede &amp; OTDR</title>
     <meta
       name="description"
@@ -40,7 +41,9 @@
       /* Evita "flash" de estilo: aplica skin/tema salvos antes da primeira pintura */
       try {
         var d = document.documentElement;
-        d.setAttribute('data-skin', 'bauhaus'); /* Bauhaus é o padrão ao iniciar */
+        var savedSkin = localStorage.getItem('skin');
+        var validSkins = ['neumorphism', 'bauhaus', 'tecnico'];
+        d.setAttribute('data-skin', validSkins.indexOf(savedSkin) !== -1 ? savedSkin : 'neumorphism');
         d.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
         d.setAttribute('data-motion', localStorage.getItem('motion') === 'reduced' ? 'reduced' : 'auto');
       } catch (e) {}

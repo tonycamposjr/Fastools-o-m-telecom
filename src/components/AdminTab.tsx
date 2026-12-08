@@ -13,24 +13,15 @@ interface Props {
 type Section = 'users' | 'traces' | 'files' | 'logs';
 
 const cardStyle: React.CSSProperties = {
-  background: 'var(--card, #fff)',
-  border: '1px solid var(--border, rgba(90,105,135,0.3))',
-  borderRadius: '14px',
-  padding: '16px',
-  boxShadow: 'var(--shadow-sm, 0 3px 8px rgba(15,25,45,0.08))',
+  padding: '18px',
 };
 
-const btnStyle = (danger = false): React.CSSProperties => ({
-  padding: '6px 12px',
+const btnBaseStyle: React.CSSProperties = {
+  padding: '7px 13px',
   fontSize: '12.5px',
   fontWeight: 700,
-  border: '1px solid ' + (danger ? 'rgba(200,60,60,0.5)' : 'rgba(90,105,135,0.35)'),
-  borderRadius: '10px',
-  background: danger ? 'rgba(200,60,60,0.12)' : 'rgba(120,140,180,0.12)',
-  color: danger ? '#a32626' : 'inherit',
-  cursor: 'pointer',
-  fontFamily: 'inherit',
-});
+  minWidth: 0,
+};
 
 const thStyle: React.CSSProperties = {
   textAlign: 'left',
@@ -155,7 +146,7 @@ export default function AdminTab({ showToast }: Props) {
 
   return (
     <div className="admin-root" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      <div className="panel" style={cardStyle}>
+      <div className="panel admin-card" style={cardStyle}>
         <div className="panel-title">Painel do Administrador</div>
         <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--muted, #5a6c8c)' }}>
           Controle total: usuários, dados, arquivos e logs. Ações registradas em log (sem senhas).
@@ -165,28 +156,25 @@ export default function AdminTab({ showToast }: Props) {
           {tabs.map((t) => (
             <button
               key={t.id}
+              type="button"
+              className={`btn btn-sm admin-tab-btn ${section === t.id ? 'active' : ''}`}
               onClick={() => setSection(t.id)}
-              style={{
-                ...btnStyle(),
-                background: section === t.id ? 'linear-gradient(160deg, #5b8def, #2f5fdb)' : undefined,
-                color: section === t.id ? '#fff' : undefined,
-                borderColor: section === t.id ? 'rgba(47,111,219,0.6)' : undefined,
-              }}
+              style={btnBaseStyle}
             >
-              <i className={`fas ${t.icon}`} style={{ marginRight: '6px' }}></i>
+              <i className={`fas ${t.icon}`}></i>
               {t.label}
             </button>
           ))}
-          <button onClick={actCreateUser} style={{ ...btnStyle(), marginLeft: 'auto' }}>
-            <i className="fas fa-user-plus" style={{ marginRight: '6px' }}></i> Novo usuário
+          <button type="button" className="btn btn-sm btn-primary" onClick={actCreateUser} style={{ ...btnBaseStyle, marginLeft: 'auto' }}>
+            <i className="fas fa-user-plus"></i> Novo usuário
           </button>
         </div>
       </div>
 
       {loading ? (
-        <div style={cardStyle}>Carregando...</div>
+        <div className="panel admin-card" style={cardStyle}>Carregando...</div>
       ) : (
-        <div className="panel" style={cardStyle}>
+        <div className="panel admin-card table-container" style={cardStyle}>
           {section === 'users' && (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
@@ -210,13 +198,13 @@ export default function AdminTab({ showToast }: Props) {
                     <td style={tdStyle}>{u.traceCount}</td>
                     <td style={tdStyle}>{u.fileCount}</td>
                     <td style={tdStyle} className="admin-actions">
-                      <button style={{ ...btnStyle(), marginRight: '6px' }} onClick={() => actResetPassword(u)}>
+                      <button type="button" className="btn btn-sm" style={{ ...btnBaseStyle, marginRight: '6px', display: 'inline-flex' }} onClick={() => actResetPassword(u)}>
                         Nova senha
                       </button>
-                      <button style={{ ...btnStyle(), marginRight: '6px' }} onClick={() => actToggleActive(u)}>
+                      <button type="button" className="btn btn-sm" style={{ ...btnBaseStyle, marginRight: '6px', display: 'inline-flex' }} onClick={() => actToggleActive(u)}>
                         {u.active ? 'Desativar' : 'Ativar'}
                       </button>
-                      <button style={btnStyle(true)} onClick={() => actDeleteUser(u)}>
+                      <button type="button" className="btn btn-sm btn-danger admin-btn-danger" style={{ ...btnBaseStyle, display: 'inline-flex' }} onClick={() => actDeleteUser(u)}>
                         Excluir
                       </button>
                     </td>
@@ -250,7 +238,7 @@ export default function AdminTab({ showToast }: Props) {
                     <td style={tdStyle}>{t.wavelengthNm ?? '—'}</td>
                     <td style={tdStyle}>{new Date(t.updatedAt).toLocaleString('pt-BR')}</td>
                     <td style={tdStyle}>
-                      <button style={btnStyle(true)} onClick={() => actDeleteTrace(t)}>Excluir</button>
+                      <button type="button" className="btn btn-sm btn-danger admin-btn-danger" style={{ ...btnBaseStyle, display: 'inline-flex' }} onClick={() => actDeleteTrace(t)}>Excluir</button>
                     </td>
                   </tr>
                 ))}
@@ -280,7 +268,7 @@ export default function AdminTab({ showToast }: Props) {
                     <td style={tdStyle}>{(f.size / 1024).toFixed(1)} KB</td>
                     <td style={tdStyle}>{new Date(f.createdAt).toLocaleString('pt-BR')}</td>
                     <td style={tdStyle}>
-                      <button style={btnStyle(true)} onClick={() => actDeleteFile(f)}>Excluir</button>
+                      <button type="button" className="btn btn-sm btn-danger admin-btn-danger" style={{ ...btnBaseStyle, display: 'inline-flex' }} onClick={() => actDeleteFile(f)}>Excluir</button>
                     </td>
                   </tr>
                 ))}

@@ -4206,12 +4206,12 @@ html.sk-skin [tabindex]:focus-visible {
 
 
 /* ==========================================================================
-   LEITOR OTDR — BAUHAUS
-   Linguagem visual independente: superfícies planas, geometria ortogonal,
-   contornos definidos e paleta primária. Sem neumorfismo, relevo ou gradientes.
-   Escopo restrito ao módulo OTDR.
+   LEITOR OTDR — BAUHAUS / TÉCNICO
+   Linguagem visual ortogonal para os estilos não-neumórficos. Quando o estilo
+   ativo é data-skin="neumorphism", prevalecem os tokens e relevos neumórficos
+   da seção 14 acima (refinados em skins.css).
    ========================================================================== */
-.otdr-root {
+html:not([data-skin="neumorphism"]) .otdr-root {
   --o-bg: #F2EBDD;
   --o-card: #FFFDF7;
   --o-text: #171717;
@@ -4258,7 +4258,7 @@ html.sk-skin [tabindex]:focus-visible {
 }
 
 /* El tema do módulo é deliberadamente independente do tema global. */
-html[data-theme="dark"] .otdr-root {
+html[data-theme="dark"]:not([data-skin="neumorphism"]) .otdr-root {
   --o-bg: #202124;
   --o-card: #292A2D;
   --o-text: #F5F1E7;
@@ -4299,158 +4299,158 @@ html[data-theme="dark"] .otdr-root {
   --o-toast-shadow: none;
 }
 
-/* Neutraliza qualquer relevo herdado do skin anterior. */
-.otdr-root *,
-.otdr-root *::before,
-.otdr-root *::after {
+/* Neutraliza qualquer relevo herdado do skin anterior nos estilos planos. */
+html:not([data-skin="neumorphism"]) .otdr-root *,
+html:not([data-skin="neumorphism"]) .otdr-root *::before,
+html:not([data-skin="neumorphism"]) .otdr-root *::after {
   box-shadow: none !important;
   text-shadow: none !important;
   background-image: none !important;
   border-radius: 0 !important;
 }
 
-.otdr-root .sidebar {
+html:not([data-skin="neumorphism"]) .otdr-root .sidebar {
   background: var(--o-side-grad);
   border: 2px solid var(--o-border);
   padding: 14px 12px;
 }
-.otdr-root .brand {
+html:not([data-skin="neumorphism"]) .otdr-root .brand {
   background: #1456B8;
   color: #fff;
   border: 2px solid #171717;
   padding: 16px 10px;
   margin-bottom: 10px;
 }
-.otdr-root .brand-icon {
+html:not([data-skin="neumorphism"]) .otdr-root .brand-icon {
   background: #FFFDF7;
   border: 2px solid #171717;
   color: #1456B8;
 }
-.otdr-root .brand-label { color: inherit; }
-.otdr-root .import-card {
+html:not([data-skin="neumorphism"]) .otdr-root .brand-label { color: inherit; }
+html:not([data-skin="neumorphism"]) .otdr-root .import-card {
   background: #F8F2E5;
   border: 2px dashed #1456B8;
   padding: 14px 10px;
 }
-.otdr-root .import-card:hover,
-.otdr-root .import-card.dragover {
+html:not([data-skin="neumorphism"]) .otdr-root .import-card:hover,
+html:not([data-skin="neumorphism"]) .otdr-root .import-card.dragover {
   background: #E2EAF7;
   border-style: solid;
 }
-.otdr-root .nav-item {
+html:not([data-skin="neumorphism"]) .otdr-root .nav-item {
   border: 1px solid transparent;
   border-left: 4px solid transparent;
   padding: 11px 10px;
   color: var(--o-dim);
   font-weight: 700;
 }
-.otdr-root .nav-item:hover {
+html:not([data-skin="neumorphism"]) .otdr-root .nav-item:hover {
   background: #F6E9C9;
   border-color: var(--o-border);
   color: var(--o-text);
 }
-.otdr-root .nav-item.active {
+html:not([data-skin="neumorphism"]) .otdr-root .nav-item.active {
   background: #1456B8;
   border: 1px solid #171717;
   border-left: 4px solid #E3342B;
   color: #fff;
 }
-.otdr-root .main { gap: 12px; }
-.otdr-root .topbar h1 {
+html:not([data-skin="neumorphism"]) .otdr-root .main { gap: 12px; }
+html:not([data-skin="neumorphism"]) .otdr-root .topbar h1 {
   font-size: 28px;
   font-weight: 900;
   letter-spacing: -.035em;
   text-transform: uppercase;
 }
-.otdr-root .topbar .sub {
+html:not([data-skin="neumorphism"]) .otdr-root .topbar .sub {
   color: var(--o-dim);
   letter-spacing: .025em;
 }
-.otdr-root .otdr-topbtn,
-.otdr-root .icon-btns button,
-.otdr-root .btn,
-.otdr-root button:not(.nav-item):not(.toggle):not(.history-del-btn) {
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-topbtn,
+html:not([data-skin="neumorphism"]) .otdr-root .icon-btns button,
+html:not([data-skin="neumorphism"]) .otdr-root .btn,
+html:not([data-skin="neumorphism"]) .otdr-root button:not(.nav-item):not(.toggle):not(.history-del-btn) {
   border: 1.5px solid var(--o-border);
   background: var(--o-card);
   color: var(--o-text);
   font-weight: 700;
   transition: background .12s ease, color .12s ease;
 }
-.otdr-root .otdr-topbtn:hover,
-.otdr-root .icon-btns button:hover,
-.otdr-root .btn:hover,
-.otdr-root button:not(.nav-item):not(.toggle):not(.history-del-btn):hover {
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-topbtn:hover,
+html:not([data-skin="neumorphism"]) .otdr-root .icon-btns button:hover,
+html:not([data-skin="neumorphism"]) .otdr-root .btn:hover,
+html:not([data-skin="neumorphism"]) .otdr-root button:not(.nav-item):not(.toggle):not(.history-del-btn):hover {
   background: #F6E9C9;
   color: #171717;
 }
-.otdr-root .otdr-topbtn-primary,
-.otdr-root .btn-primary {
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-topbtn-primary,
+html:not([data-skin="neumorphism"]) .otdr-root .btn-primary {
   background: #1456B8 !important;
   color: #fff !important;
   border: 1.5px solid #171717 !important;
 }
-.otdr-root .btn-success {
+html:not([data-skin="neumorphism"]) .otdr-root .btn-success {
   background: #E5A900 !important;
   color: #171717 !important;
   border: 1.5px solid #171717 !important;
 }
-.otdr-root .otdr-topbtn-danger {
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-topbtn-danger {
   color: #C92720;
 }
-.otdr-root .otdr-avatar {
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-avatar {
   border: 1.5px solid var(--o-border);
 }
-.otdr-root .metric-card,
-.otdr-root .card,
-.otdr-root .panel,
-.otdr-root .otdr-modal-card {
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card,
+html:not([data-skin="neumorphism"]) .otdr-root .card,
+html:not([data-skin="neumorphism"]) .otdr-root .panel,
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-modal-card {
   background: var(--o-card);
   border: 1.5px solid var(--o-border);
 }
-.otdr-root .metric-card {
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card {
   border-top: 5px solid #1456B8;
   padding: 12px 14px;
 }
-.otdr-root .metric-card:nth-child(2) { border-top-color: #E3342B; }
-.otdr-root .metric-card:nth-child(3) { border-top-color: #E5A900; }
-.otdr-root .metric-card:nth-child(4) { border-top-color: #171717; }
-.otdr-root .metric-card:nth-child(5) { border-top-color: #237A48; }
-.otdr-root .metric-ic {
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card:nth-child(2) { border-top-color: #E3342B; }
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card:nth-child(3) { border-top-color: #E5A900; }
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card:nth-child(4) { border-top-color: #171717; }
+html:not([data-skin="neumorphism"]) .otdr-root .metric-card:nth-child(5) { border-top-color: #237A48; }
+html:not([data-skin="neumorphism"]) .otdr-root .metric-ic {
   background: #E2EAF7;
   border: 1px solid var(--o-border);
   color: #1456B8;
 }
-.otdr-root .body-grid { gap: 14px; }
-.otdr-root .card-head {
+html:not([data-skin="neumorphism"]) .otdr-root .body-grid { gap: 14px; }
+html:not([data-skin="neumorphism"]) .otdr-root .card-head {
   background: #1456B8;
   color: #fff;
   border-bottom: 1.5px solid var(--o-border);
   padding: 12px 14px;
 }
-.otdr-root .card-title {
+html:not([data-skin="neumorphism"]) .otdr-root .card-title {
   color: inherit;
   font-size: 12px;
   letter-spacing: .1em;
 }
-.otdr-root .icon-btns button {
+html:not([data-skin="neumorphism"]) .otdr-root .icon-btns button {
   width: 32px;
   height: 32px;
   background: #FFFDF7;
   color: #171717;
 }
-.otdr-root .chart-wrap { padding: 10px 12px 4px; }
-.otdr-root .chart-wrap canvas,
-.otdr-root #traceCanvas {
+html:not([data-skin="neumorphism"]) .otdr-root .chart-wrap { padding: 10px 12px 4px; }
+html:not([data-skin="neumorphism"]) .otdr-root .chart-wrap canvas,
+html:not([data-skin="neumorphism"]) .otdr-root #traceCanvas {
   border: 2px solid #171717;
   outline: 0;
 }
-.otdr-root .chart-hint { color: var(--o-dim); }
-.otdr-root .panel {
+html:not([data-skin="neumorphism"]) .otdr-root .chart-hint { color: var(--o-dim); }
+html:not([data-skin="neumorphism"]) .otdr-root .panel {
   padding: 14px;
   border-left: 5px solid #1456B8;
 }
-.otdr-root .panel:nth-of-type(2n) { border-left-color: #E3342B; }
-.otdr-root .panel-title {
+html:not([data-skin="neumorphism"]) .otdr-root .panel:nth-of-type(2n) { border-left-color: #E3342B; }
+html:not([data-skin="neumorphism"]) .otdr-root .panel-title {
   color: var(--o-text);
   font-weight: 900;
   letter-spacing: .1em;
@@ -4459,95 +4459,95 @@ html[data-theme="dark"] .otdr-root {
   padding-bottom: 8px;
   margin-bottom: 10px;
 }
-.otdr-root .cfg-row,
-.otdr-root .thresh-row,
-.otdr-root .cursor-row {
+html:not([data-skin="neumorphism"]) .otdr-root .cfg-row,
+html:not([data-skin="neumorphism"]) .otdr-root .thresh-row,
+html:not([data-skin="neumorphism"]) .otdr-root .cursor-row {
   border-bottom: 1px solid var(--o-border);
 }
-.otdr-root .cfg-val {
+html:not([data-skin="neumorphism"]) .otdr-root .cfg-val {
   color: var(--o-text);
   font-weight: 800;
 }
-.otdr-root input:not([type="file"]),
-.otdr-root select,
-.otdr-root textarea {
+html:not([data-skin="neumorphism"]) .otdr-root input:not([type="file"]),
+html:not([data-skin="neumorphism"]) .otdr-root select,
+html:not([data-skin="neumorphism"]) .otdr-root textarea {
   background: var(--o-card);
   color: var(--o-text);
   border: 1.5px solid var(--o-border);
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.otdr-root input:focus,
-.otdr-root select:focus,
-.otdr-root textarea:focus {
+html:not([data-skin="neumorphism"]) .otdr-root input:focus,
+html:not([data-skin="neumorphism"]) .otdr-root select:focus,
+html:not([data-skin="neumorphism"]) .otdr-root textarea:focus {
   outline: 2px solid #1456B8;
   outline-offset: 1px;
 }
-.otdr-root .trace-theme {
+html:not([data-skin="neumorphism"]) .otdr-root .trace-theme {
   background: var(--o-card);
   border: 1.5px solid var(--o-border);
   padding: 8px;
 }
-.otdr-root .trace-theme.active {
+html:not([data-skin="neumorphism"]) .otdr-root .trace-theme.active {
   background: #E2EAF7;
   border: 2px solid #1456B8;
 }
-.otdr-root .theme-swatch {
+html:not([data-skin="neumorphism"]) .otdr-root .theme-swatch {
   border: 1.5px solid #171717;
 }
-.otdr-root .events thead th {
+html:not([data-skin="neumorphism"]) .otdr-root .events thead th {
   background: #E8E0CF;
   color: var(--o-text);
   border-bottom: 2px solid var(--o-border);
 }
-.otdr-root .events tbody td {
+html:not([data-skin="neumorphism"]) .otdr-root .events tbody td {
   color: var(--o-dim);
   border-bottom: 1px solid var(--o-border);
 }
-.otdr-root .events tbody tr.sel { background: #E2EAF7; }
-.otdr-root .ev-num,
-.otdr-root .ev-dot { border: 1px solid #171717; }
-.otdr-root .loss-badge {
+html:not([data-skin="neumorphism"]) .otdr-root .events tbody tr.sel { background: #E2EAF7; }
+html:not([data-skin="neumorphism"]) .otdr-root .ev-num,
+html:not([data-skin="neumorphism"]) .otdr-root .ev-dot { border: 1px solid #171717; }
+html:not([data-skin="neumorphism"]) .otdr-root .loss-badge {
   border-width: 1.5px;
 }
-.otdr-root .file-row,
-.otdr-root .history-item,
-.otdr-root .compare-file,
-.otdr-root .no-file,
-.otdr-root .empty-state,
-.otdr-root .error-box {
+html:not([data-skin="neumorphism"]) .otdr-root .file-row,
+html:not([data-skin="neumorphism"]) .otdr-root .history-item,
+html:not([data-skin="neumorphism"]) .otdr-root .compare-file,
+html:not([data-skin="neumorphism"]) .otdr-root .no-file,
+html:not([data-skin="neumorphism"]) .otdr-root .empty-state,
+html:not([data-skin="neumorphism"]) .otdr-root .error-box {
   border: 1px solid var(--o-border);
   background: var(--o-card);
 }
-.otdr-root .statusbar {
+html:not([data-skin="neumorphism"]) .otdr-root .statusbar {
   background: #E8E0CF;
   color: var(--o-text);
   border-top: 2px solid var(--o-border);
   padding: 8px 10px;
 }
-.otdr-root .statusbar .ok { color: #237A48; }
-.otdr-root .otdr-modal-overlay { background: var(--o-overlay); }
-.otdr-root .otdr-modal-card {
+html:not([data-skin="neumorphism"]) .otdr-root .statusbar .ok { color: #237A48; }
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-modal-overlay { background: var(--o-overlay); }
+html:not([data-skin="neumorphism"]) .otdr-root .otdr-modal-card {
   background: var(--o-card);
   border: 2px solid var(--o-border);
   padding: 22px;
 }
-.otdr-root .toast,
-.otdr-root .toast-item {
+html:not([data-skin="neumorphism"]) .otdr-root .toast,
+html:not([data-skin="neumorphism"]) .otdr-root .toast-item {
   border: 1.5px solid var(--o-border);
   background: var(--o-card);
 }
-.otdr-root button:disabled {
+html:not([data-skin="neumorphism"]) .otdr-root button:disabled {
   opacity: .45;
   cursor: not-allowed;
 }
 @media (max-width: 900px) {
-  .otdr-root { gap: 10px; }
-  .otdr-root .sidebar { width: 190px; }
-  .otdr-root .body-grid { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-skin="neumorphism"]) .otdr-root { gap: 10px; }
+  html:not([data-skin="neumorphism"]) .otdr-root .sidebar { width: 190px; }
+  html:not([data-skin="neumorphism"]) .otdr-root .body-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .otdr-root .sidebar { border-width: 1px; }
-  .otdr-root .topbar h1 { font-size: 23px; }
-  .otdr-root .metric-card { border-top-width: 3px; }
+  html:not([data-skin="neumorphism"]) .otdr-root .sidebar { border-width: 1px; }
+  html:not([data-skin="neumorphism"]) .otdr-root .topbar h1 { font-size: 23px; }
+  html:not([data-skin="neumorphism"]) .otdr-root .metric-card { border-top-width: 3px; }
 }

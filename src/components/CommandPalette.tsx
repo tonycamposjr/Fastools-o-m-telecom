@@ -80,7 +80,7 @@ const CommandPalette: React.FC<Props> = ({ open, tools, extras = [], onClose, on
         aria-modal="true"
         aria-label="Busca global"
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px 10px' }}>
+        <div className="cmd-palette-search" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px 10px' }}>
           <i className="fas fa-magnifying-glass" style={{ color: 'var(--accent)', fontSize: 15 }} />
           <input
             ref={inputRef}
@@ -110,6 +110,7 @@ const CommandPalette: React.FC<Props> = ({ open, tools, extras = [], onClose, on
           {items.map((it, i) => (
             <button
               key={it.id}
+              className={`cmd-palette-item ${i === selected ? 'is-selected' : ''}`}
               onClick={() => go(it.id)}
               onMouseEnter={() => setSelected(i)}
               style={{

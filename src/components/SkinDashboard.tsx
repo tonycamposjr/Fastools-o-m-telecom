@@ -2,7 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { ToolDef } from '../types';
 import { applyMotionPref, readMotionPref, type MotionPref } from '../lib/motion';
 
-export type Skin = 'bauhaus' | 'tecnico';
+export type Skin = 'neumorphism' | 'bauhaus' | 'tecnico';
+
+export const SKIN_LABELS: Record<Skin, string> = {
+  neumorphism: 'Neumorphism',
+  bauhaus: 'Bauhaus',
+  tecnico: 'Técnico',
+};
 type Theme = 'light' | 'dark';
 type Filter = 'all' | 'fav' | 'recent';
 type DialogKind = 'settings' | 'about' | null;
@@ -146,6 +152,43 @@ function ArtTecnico() {
   );
 }
 
+function ArtNeumorphism() {
+  return (
+    <svg className="fx-art fx-art--neumorphism" viewBox="0 0 760 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="nmRelief" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="6" dy="6" stdDeviation="7" floodColor="var(--nm-svg-dark, #0f1218)" floodOpacity="0.55" />
+          <feDropShadow dx="-5" dy="-5" stdDeviation="7" floodColor="var(--nm-svg-light, #2d3546)" floodOpacity="0.65" />
+        </filter>
+        <linearGradient id="nmPulse" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="var(--accent, #6366f1)" stopOpacity="0.08" />
+          <stop offset="0.55" stopColor="var(--accent, #6366f1)" stopOpacity="0.65" />
+          <stop offset="1" stopColor="#38bdf8" stopOpacity="0.85" />
+        </linearGradient>
+      </defs>
+      {/* Ondas concêntricas em baixo-relevo */}
+      <g filter="url(#nmRelief)">
+        <circle cx="590" cy="88" r="142" fill="var(--fx-surface, #1e232d)" />
+        <circle cx="590" cy="88" r="102" fill="var(--fx-surface, #1e232d)" />
+        <circle cx="590" cy="88" r="64" fill="var(--fx-surface, #1e232d)" />
+      </g>
+      {/* Traço óptico suave */}
+      <path
+        d="M 330 128 C 390 128, 415 58, 465 58 C 505 58, 520 106, 565 92 C 610 78, 640 42, 745 48"
+        fill="none"
+        stroke="url(#nmPulse)"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      {/* Torre em linhas suaves no centro dos anéis */}
+      <g stroke="var(--accent, #818cf8)" fill="none" strokeLinecap="round" opacity="0.55">
+        <Tower x={590} y={32} h={132} w={74} />
+      </g>
+      <circle cx="590" cy="28" r="4.5" fill="var(--accent, #818cf8)" />
+    </svg>
+  );
+}
+
 /* ---------- Componente principal ---------- */
 
 function formatNow(d: Date) {
@@ -209,9 +252,13 @@ export default function SkinDashboard(props: Props) {
       {/* ===== Barra lateral ===== */}
       <aside className="fx-side" aria-label="Navegação do painel">
         <div className="fx-brand">
+          <div className="fx-nm-orb fx-only-neumorphism" aria-hidden="true">
+            <i className="fas fa-network-wired"></i>
+          </div>
           <i className="fas fa-signal fx-brand-icon fx-only-bauhaus" aria-hidden="true"></i>
           <i className="fas fa-tower-broadcast fx-brand-icon fx-only-tecnico" aria-hidden="true"></i>
           <span>Central de Campo</span>
+          <small className="fx-brand-sub fx-only-neumorphism">Rede &amp; OTDR · Soft UI</small>
         </div>
 
         <nav className="fx-nav">
@@ -231,6 +278,12 @@ export default function SkinDashboard(props: Props) {
 
         <div className="fx-side-foot fx-only-tecnico">
           <small>Conectados<br />por um Brasil melhor</small>
+        </div>
+        <div className="fx-side-foot fx-nm-foot fx-only-neumorphism">
+          <span className="fx-nm-badge">
+            <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
+            {isOnline ? 'Online' : 'Local'} · v{version}
+          </span>
         </div>
         <div className="fx-side-shapes fx-only-bauhaus" aria-hidden="true"><i></i><i></i></div>
       </aside>
@@ -254,15 +307,24 @@ export default function SkinDashboard(props: Props) {
         {/* Hero */}
         <header className="fx-hero">
           <div className="fx-hero-art">
+            <ArtNeumorphism />
             <ArtBauhaus />
             <ArtTecnico />
           </div>
           <div className="fx-hero-copy">
             <span className="fx-flags fx-only-bauhaus" aria-hidden="true"><i></i><i></i></span>
+            <span className="fx-nm-kicker fx-only-neumorphism">
+              <i className="fas fa-wave-square" aria-hidden="true"></i> Operação &amp; Diagnóstico Óptico
+            </span>
             <h2>Painel de<br />Ferramentas de Campo</h2>
             <p>Soluções integradas para operações e diagnóstico de redes.</p>
           </div>
           <div className="fx-pill fx-only-bauhaus">
+            <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
+            {isOnline ? 'Sistema Online' : 'Modo Local'}
+            <em>v{version}</em>
+          </div>
+          <div className="fx-pill fx-nm-pill fx-only-neumorphism">
             <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
             {isOnline ? 'Sistema Online' : 'Modo Local'}
             <em>v{version}</em>
@@ -273,6 +335,9 @@ export default function SkinDashboard(props: Props) {
         <section aria-labelledby="fx-tools-label">
           <h3 className="fx-label" id="fx-tools-label">
             <i className="fas fa-gear fx-only-tecnico" aria-hidden="true"></i>
+            <span className="fx-nm-label-icon fx-only-neumorphism" aria-hidden="true">
+              <i className="fas fa-compass-drafting"></i>
+            </span>
             <span>Ferramentas técnicas</span>
           </h3>
 
@@ -287,6 +352,7 @@ export default function SkinDashboard(props: Props) {
                     key={tool.id}
                     className="fx-card"
                     data-tool={tool.id}
+                    style={{ '--tool-accent': tool.color, '--tool-rgb': tool.colorRgb } as React.CSSProperties}
                     role="listitem"
                     tabIndex={0}
                     aria-label={`${tool.name}. ${tool.desc}`}
@@ -348,6 +414,9 @@ export default function SkinDashboard(props: Props) {
         <section aria-labelledby="fx-sys-label">
           <h3 className="fx-label fx-label--blue" id="fx-sys-label">
             <i className="fas fa-database fx-only-tecnico" aria-hidden="true"></i>
+            <span className="fx-nm-label-icon fx-only-neumorphism" aria-hidden="true">
+              <i className="fas fa-layer-group"></i>
+            </span>
             <span>Sistemas integrados</span>
           </h3>
           <div className="fx-systems">
@@ -388,6 +457,7 @@ export default function SkinDashboard(props: Props) {
                 <h4>Aparência</h4>
                 <p className="fx-dialog-sub">Estilo visual</p>
                 <div className="fx-seg" role="radiogroup" aria-label="Estilo visual">
+                  <button type="button" role="radio" aria-checked={skin === 'neumorphism'} className={skin === 'neumorphism' ? 'on' : ''} onClick={() => onSkin('neumorphism')}>Neumorphism</button>
                   <button type="button" role="radio" aria-checked={skin === 'bauhaus'} className={skin === 'bauhaus' ? 'on' : ''} onClick={() => onSkin('bauhaus')}>Bauhaus</button>
                   <button type="button" role="radio" aria-checked={skin === 'tecnico'} className={skin === 'tecnico' ? 'on' : ''} onClick={() => onSkin('tecnico')}>Técnico</button>
                 </div>
