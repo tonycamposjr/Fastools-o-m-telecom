@@ -261,7 +261,8 @@ export default function App() {
   const [skin, setSkin] = useState<Skin>(() => {
     try {
       const saved = localStorage.getItem('skin');
-      if (saved === 'neumorphism' || saved === 'bauhaus' || saved === 'tecnico') {
+      if (saved === 'tecnico') return 'industrial';
+      if (saved === 'neumorphism' || saved === 'bauhaus' || saved === 'industrial') {
         return saved;
       }
     } catch {
@@ -320,7 +321,7 @@ export default function App() {
   // Initialize and apply theme, finish mode, dashboard layout and active tab
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    // Os dois estilos (Bauhaus / Técnico) foram desenhados para o tema escuro: é o padrão.
+    // Os estilos (Neumorphism / Bauhaus / Industrial) suportam tema escuro (padrão) e claro.
     const initialTheme = savedTheme || 'dark';
 
     setTheme(initialTheme);
@@ -355,7 +356,7 @@ export default function App() {
     };
   }, []);
 
-  // Estilo visual (Bauhaus / Técnico): aplica no <html> e persiste
+  // Estilo visual (Neumorphism / Bauhaus / Industrial): aplica no <html> e persiste
   useEffect(() => {
     document.documentElement.setAttribute('data-skin', skin);
     try {
@@ -366,7 +367,7 @@ export default function App() {
   }, [skin]);
 
   const handleToggleSkin = () => {
-    const order: Skin[] = ['neumorphism', 'bauhaus', 'tecnico'];
+    const order: Skin[] = ['neumorphism', 'bauhaus', 'industrial'];
     const next = order[(order.indexOf(skin) + 1) % order.length];
     setSkin(next);
     showToast(`Estilo alterado para ${SKIN_LABELS[next]}`, 'info');

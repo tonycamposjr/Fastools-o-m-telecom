@@ -2,12 +2,28 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { ToolDef } from '../types';
 import { applyMotionPref, readMotionPref, type MotionPref } from '../lib/motion';
 
-export type Skin = 'neumorphism' | 'bauhaus' | 'tecnico';
+export type Skin = 'neumorphism' | 'bauhaus' | 'industrial';
 
 export const SKIN_LABELS: Record<Skin, string> = {
   neumorphism: 'Neumorphism',
   bauhaus: 'Bauhaus',
-  tecnico: 'Técnico',
+  industrial: 'Industrial',
+};
+
+const TOOL_CODES: Record<string, string> = {
+  topologia: 'TOP-01',
+  otdr: 'OTDR-02',
+  tabela: 'ATT-03',
+  kml: 'NAV-04',
+  nsap: 'NSAP-05',
+  equipamentos: 'EQP-06',
+  calculadora: 'OPT-07',
+  ta: 'TA-08',
+  carimbo: 'FBR-09',
+  datacom: 'CLI-10',
+  clientes: 'FLD-11',
+  rotas_hl4: 'RTE-12',
+  admin: 'ADM-13',
 };
 type Theme = 'light' | 'dark';
 type Filter = 'all' | 'fav' | 'recent';
@@ -105,48 +121,77 @@ function ArtBauhaus() {
   );
 }
 
-function ArtTecnico() {
-  const strands = [0, 1, 2, 3, 4, 5, 6];
+function ArtIndustrial() {
+  const vGrid = [320, 360, 400, 440, 480, 520, 560, 600, 640, 680, 720];
+  const hGrid = [24, 54, 84, 114, 144];
   return (
-    <svg className="fx-art fx-art--tecnico" viewBox="0 0 760 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="fxSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0b1a33" />
-          <stop offset="0.55" stopColor="#2c4f86" />
-          <stop offset="0.85" stopColor="#e58a3a" />
-          <stop offset="1" stopColor="#f6b25a" />
-        </linearGradient>
-        <linearGradient id="fxFiber" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#0d3e91" />
-          <stop offset="0.6" stopColor="#2f86ff" />
-          <stop offset="1" stopColor="#9fd0ff" />
-        </linearGradient>
-        <filter id="fxGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <rect width="760" height="175" fill="url(#fxSky)" />
-      <rect y="150" width="760" height="25" fill="#0a111d" opacity="0.7" />
-      <g stroke="#0a0f18" fill="none" strokeLinecap="round" opacity="0.92">
-        <Tower x={345} y={30} h={150} w={78} />
+    <svg className="fx-art fx-art--industrial" viewBox="0 0 760 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {/* Grade de engenharia sutil */}
+      <g stroke="var(--ind-art-grid)" strokeWidth="1" fill="none">
+        {vGrid.map((x) => (
+          <line key={`vg${x}`} x1={x} y1="0" x2={x} y2="175" />
+        ))}
+        {hGrid.map((y) => (
+          <line key={`hg${y}`} x1="280" y1={y} x2="760" y2={y} />
+        ))}
       </g>
-      <g filter="url(#fxGlow)" fill="none" strokeLinecap="round">
-        {strands.map((i) => (
-          <path
-            key={i}
-            d={`M-10 ${40 + i * 13} C 90 ${10 + i * 22}, 180 ${150 - i * 8}, 300 ${70 + i * 8}`}
-            stroke="url(#fxFiber)"
-            strokeWidth={5 - i * 0.45}
-            opacity={0.95 - i * 0.07}
-          />
-        ))}
-        {[120, 190, 260, 330, 400].map((cx, i) => (
-          <circle key={cx} cx={cx} cy={52 + (i % 3) * 22} r="1.8" fill="#dff0ff" />
-        ))}
+
+      {/* Moldura e cantos CAD */}
+      <g stroke="var(--ind-art-line)" strokeWidth="1.2" fill="none">
+        <path d="M292 22 V10 H306 M292 153 V165 H306" />
+        {/* Cruzes de coordenada */}
+        <path d="M352 46 h12 M358 40 v12" />
+        <path d="M402 122 h10 M407 117 v10" />
+        <path d="M622 36 h10 M627 31 v10" />
+      </g>
+
+      {/* Círculos concêntricos de azimute / radar */}
+      <g stroke="var(--ind-art-line)" fill="none">
+        <line x1="330" y1="92" x2="530" y2="92" strokeWidth="1" />
+        <line x1="430" y1="10" x2="430" y2="170" strokeWidth="1" />
+        <line x1="348" y1="28" x2="508" y2="154" strokeWidth="0.9" strokeDasharray="4 4" />
+        <circle cx="430" cy="92" r="24" strokeWidth="1.2" />
+        <circle cx="430" cy="92" r="48" strokeWidth="1.1" />
+        <circle cx="430" cy="92" r="74" strokeWidth="1.2" />
+        <path d="M342 74 A92 92 0 0 1 464 8" strokeWidth="1.3" strokeDasharray="6 4" />
+        <circle cx="430" cy="92" r="3" fill="var(--ind-art-accent)" stroke="none" />
+      </g>
+
+      {/* Torre treliçada e arcos de irradiação */}
+      <g stroke="var(--ind-art-strong)" fill="none" strokeLinecap="round">
+        <Tower x={545} y={24} h={151} w={62} />
+      </g>
+      <g stroke="var(--ind-art-line)" strokeWidth="1.4" fill="none" strokeLinecap="round">
+        <path d="M524 12 A26 26 0 0 0 524 44" />
+        <path d="M515 4 A38 38 0 0 0 515 52" />
+        <path d="M566 12 A26 26 0 0 1 566 44" />
+        <path d="M575 4 A38 38 0 0 1 575 52" />
+      </g>
+
+      {/* Mini gráfico de diagnóstico de enlace (canto inferior direito) */}
+      <g>
+        <rect x="635" y="96" width="104" height="62" fill="none" stroke="var(--ind-art-line)" strokeWidth="1" />
+        <g stroke="var(--ind-art-grid)" strokeWidth="0.8">
+          <line x1="635" y1="116" x2="739" y2="116" />
+          <line x1="635" y1="136" x2="739" y2="136" />
+          <line x1="661" y1="96" x2="661" y2="158" />
+          <line x1="687" y1="96" x2="687" y2="158" />
+          <line x1="713" y1="96" x2="713" y2="158" />
+        </g>
+        <polyline
+          points="638,148 656,128 674,138 692,110 710,124 735,104"
+          fill="none"
+          stroke="var(--ind-art-strong)"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <polyline
+          points="638,152 662,140 684,146 706,126 735,120"
+          fill="none"
+          stroke="var(--ind-art-accent)"
+          strokeWidth="1.3"
+          strokeDasharray="3 3"
+        />
       </g>
     </svg>
   );
@@ -256,13 +301,16 @@ export default function SkinDashboard(props: Props) {
             <i className="fas fa-network-wired"></i>
           </div>
           <i className="fas fa-signal fx-brand-icon fx-only-bauhaus" aria-hidden="true"></i>
-          <i className="fas fa-tower-broadcast fx-brand-icon fx-only-tecnico" aria-hidden="true"></i>
+          <i className="fas fa-tower-broadcast fx-brand-icon fx-only-industrial" aria-hidden="true"></i>
           <span>Central de Campo</span>
           <small className="fx-brand-sub fx-only-neumorphism">Rede &amp; OTDR · Soft UI</small>
+          <small className="fx-ind-brand-meta fx-only-industrial">
+            FIELD OPS // WEB-UI<br />v{version}
+          </small>
         </div>
 
         <nav className="fx-nav">
-          {navItems.map((n) => (
+          {navItems.map((n, idx) => (
             <button
               key={n.id}
               type="button"
@@ -272,12 +320,16 @@ export default function SkinDashboard(props: Props) {
             >
               <i className={`fas ${n.icon}`} aria-hidden="true"></i>
               <span>{n.label}</span>
+              <span className="fx-ind-num fx-only-industrial" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
             </button>
           ))}
         </nav>
 
-        <div className="fx-side-foot fx-only-tecnico">
-          <small>Conectados<br />por um Brasil melhor</small>
+        <div className="fx-side-foot fx-ind-foot fx-only-industrial">
+          <span>[SYS.STATUS: NOMINAL]</span>
+          <span>[OP-NET: {isOnline ? 'ONLINE' : 'LOCAL'}]</span>
         </div>
         <div className="fx-side-foot fx-nm-foot fx-only-neumorphism">
           <span className="fx-nm-badge">
@@ -290,34 +342,31 @@ export default function SkinDashboard(props: Props) {
 
       {/* ===== Conteúdo ===== */}
       <div className="fx-main">
-        {/* Barra superior (estilo Técnico) */}
-        <div className="fx-topbar fx-only-tecnico">
-          <div className="fx-topbar-title">
-            <b>Central de Campo</b>
-            <small>Rede &amp; OTDR · Ferramentas de Campo</small>
-          </div>
-          <span className="fx-topbar-tag">Tecnologia a serviço<br />da conectividade</span>
-          <div className="fx-pill">
-            <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
-            {isOnline ? 'Sistema Online' : 'Modo Local'}
-            <em>v{version}</em>
-          </div>
-        </div>
-
         {/* Hero */}
         <header className="fx-hero">
           <div className="fx-hero-art">
             <ArtNeumorphism />
             <ArtBauhaus />
-            <ArtTecnico />
+            <ArtIndustrial />
           </div>
           <div className="fx-hero-copy">
             <span className="fx-flags fx-only-bauhaus" aria-hidden="true"><i></i><i></i></span>
+            <span className="fx-ind-flags fx-only-industrial" aria-hidden="true"><i></i><i></i></span>
             <span className="fx-nm-kicker fx-only-neumorphism">
               <i className="fas fa-wave-square" aria-hidden="true"></i> Operação &amp; Diagnóstico Óptico
             </span>
             <h2>Painel de<br />Ferramentas de Campo</h2>
             <p>Soluções integradas para operações e diagnóstico de redes.</p>
+          </div>
+          <div className="fx-ind-hud fx-only-industrial">
+            <div className="fx-pill fx-ind-pill">
+              <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
+              {isOnline ? 'Sistema Online' : 'Modo Local'}
+              <em>v{version}</em>
+            </div>
+            <div className="fx-ind-hud-meta" aria-hidden="true">
+              {isOnline ? '[NET: 100%] [MODE: OPS] [SYS_OK]' : '[NET: LOCAL] [CACHE: OK] [SYS_OK]'}
+            </div>
           </div>
           <div className="fx-pill fx-only-bauhaus">
             <span className={`fx-dot ${isOnline ? '' : 'off'}`}></span>
@@ -334,11 +383,13 @@ export default function SkinDashboard(props: Props) {
         {/* Ferramentas */}
         <section aria-labelledby="fx-tools-label">
           <h3 className="fx-label" id="fx-tools-label">
-            <i className="fas fa-gear fx-only-tecnico" aria-hidden="true"></i>
             <span className="fx-nm-label-icon fx-only-neumorphism" aria-hidden="true">
               <i className="fas fa-compass-drafting"></i>
             </span>
             <span>Ferramentas técnicas</span>
+            <span className="fx-ind-sec-meta fx-only-industrial" aria-hidden="true">
+              [MÓDULOS OPERACIONAIS // 01-{String(visible.length).padStart(2, '0')}]
+            </span>
           </h3>
 
           {visible.length === 0 && !isAdmin ? (
@@ -365,6 +416,9 @@ export default function SkinDashboard(props: Props) {
                       }
                     }}
                   >
+                    <span className="fx-ind-code fx-only-industrial" aria-hidden="true">
+                      <span className="fx-ind-plus">+</span> [{TOOL_CODES[tool.id] ?? 'MOD-00'}]
+                    </span>
                     <div className="fx-card-icon">
                       <i className={`fas ${tool.icon}`} aria-hidden="true"></i>
                     </div>
@@ -398,6 +452,9 @@ export default function SkinDashboard(props: Props) {
                     }
                   }}
                 >
+                  <span className="fx-ind-code fx-only-industrial" aria-hidden="true">
+                    <span className="fx-ind-plus">+</span> [{TOOL_CODES.admin}]
+                  </span>
                   <div className="fx-card-icon"><i className="fas fa-user-shield" aria-hidden="true"></i></div>
                   <div className="fx-card-copy">
                     <b>Painel do Administrador</b>
@@ -413,11 +470,13 @@ export default function SkinDashboard(props: Props) {
         {/* Sistemas integrados */}
         <section aria-labelledby="fx-sys-label">
           <h3 className="fx-label fx-label--blue" id="fx-sys-label">
-            <i className="fas fa-database fx-only-tecnico" aria-hidden="true"></i>
             <span className="fx-nm-label-icon fx-only-neumorphism" aria-hidden="true">
               <i className="fas fa-layer-group"></i>
             </span>
             <span>Sistemas integrados</span>
+            <span className="fx-ind-sec-meta fx-only-industrial" aria-hidden="true">
+              [FIELD-CORE // v{version}]
+            </span>
           </h3>
           <div className="fx-systems">
             <div className="fx-info">
@@ -426,6 +485,9 @@ export default function SkinDashboard(props: Props) {
                 <b>Central de Campo</b>
                 <span>Ferramentas essenciais para o técnico de campo, com acesso rápido e seguro.</span>
               </div>
+              <span className="fx-ind-sys-tag fx-only-industrial" aria-hidden="true">
+                {isOnline ? '[FIELD-CORE // AUTHENTICATED]' : '[FIELD-CORE // LOCAL-OPS]'}
+              </span>
             </div>
           </div>
         </section>
@@ -459,7 +521,7 @@ export default function SkinDashboard(props: Props) {
                 <div className="fx-seg" role="radiogroup" aria-label="Estilo visual">
                   <button type="button" role="radio" aria-checked={skin === 'neumorphism'} className={skin === 'neumorphism' ? 'on' : ''} onClick={() => onSkin('neumorphism')}>Neumorphism</button>
                   <button type="button" role="radio" aria-checked={skin === 'bauhaus'} className={skin === 'bauhaus' ? 'on' : ''} onClick={() => onSkin('bauhaus')}>Bauhaus</button>
-                  <button type="button" role="radio" aria-checked={skin === 'tecnico'} className={skin === 'tecnico' ? 'on' : ''} onClick={() => onSkin('tecnico')}>Técnico</button>
+                  <button type="button" role="radio" aria-checked={skin === 'industrial'} className={skin === 'industrial' ? 'on' : ''} onClick={() => onSkin('industrial')}>Industrial</button>
                 </div>
                 <p className="fx-dialog-sub">Tema</p>
                 <div className="fx-seg" role="radiogroup" aria-label="Tema">

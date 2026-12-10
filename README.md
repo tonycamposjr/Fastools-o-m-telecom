@@ -8,7 +8,7 @@ Projeto único que integra as **duas ferramentas** em um só app:
 Sistema de **3 estilos visuais alternáveis** (`data-skin` em `src/skins.css`), todos com suporte completo a **tema claro e escuro**:
 - **Neumorphism (padrão)**: Soft UI monolítico com superfícies esculpidas, elevação convexa de dupla luz e cavidades em baixo-relevo (debossed wells).
 - **Bauhaus**: geometria ortogonal, blocos primários (azul, vermelho, amarelo) e cartões alternados.
-- **Técnico**: painel de instrumento em aço escovado, parafusos, LEDs e teclas em relevo.
+- **Industrial**: utilitário tático / hardware de engenharia em alumínio e grafite, códigos técnicos nos cartões (`[TOP-01]`, `[OTDR-02]`), grades sutis e botões em laranja de segurança de alto contraste.
 
 A troca entre estilos está disponível pelo botão de **paleta** na barra de controles e em **Configurações → Aparência**, com persistência em `localStorage('skin')`.
 
@@ -188,7 +188,7 @@ src/
   App.tsx            # Shell: painel, abas, tema, navegação + gate de autenticação
   index.css          # Base de layout herdada do sistema de rede (estrutura, grids, mídia queries)
   skeuo.css          # Camada base de componentes, responsividade full-width e módulo OTDR
-  skins.css          # ESTILOS ALTERNÁVEIS: Neumorphism (padrão), Bauhaus e Técnico (claro/escuro)
+  skins.css          # ESTILOS ALTERNÁVEIS: Neumorphism (padrão), Bauhaus e Industrial (claro/escuro)
   motion.css         # Camada aditiva de animações e View Transitions
   components/        # 12 ferramentas de rede + AuthScreen (login/cadastro) + AdminTab (painel admin)
   otdr/
