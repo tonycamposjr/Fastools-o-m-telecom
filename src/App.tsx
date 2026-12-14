@@ -646,7 +646,7 @@ export default function App() {
                   {activeTab === 'rotas_hl4' && <RotasHl4Tab showToast={showToast} />}
                   {activeTab === 'equipamentos' && <EquipamentosTab showToast={showToast} />}
                   {activeTab === 'kml' && <KmlMapTab showToast={showToast} />}
-                  {activeTab === 'topologia' && <TopologiaTab showToast={showToast} />}
+                  {activeTab === 'topologia' && <TopologiaTab showToast={showToast} localMode={localMode} />}
                   {activeTab === 'admin' && user?.role === 'admin' && <AdminTab showToast={showToast} />}
                   {activeTab === 'sigitm' && <SigitmHost />}
                 </ErrorBoundary>
@@ -693,9 +693,23 @@ export default function App() {
 
       {/* Toast Notification element */}
       {toast && (
-        <div className={`sk-toast sk-toast--${toast.type}`}>
-          <i className={`fas ${toastIcon(toast.type)}`}></i>
+        <div
+          className={`sk-toast sk-toast--${toast.type}`}
+          role={toast.type === 'error' ? 'alert' : 'status'}
+          aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+          aria-atomic="true"
+        >
+          <i className={`fas ${toastIcon(toast.type)}`} aria-hidden="true"></i>
           <span>{toast.message}</span>
+          <button
+            type="button"
+            className="sk-toast-close"
+            onClick={() => setToast(null)}
+            aria-label="Fechar aviso"
+            title="Fechar"
+          >
+            <i className="fas fa-times" aria-hidden="true"></i>
+          </button>
         </div>
       )}
     </div>

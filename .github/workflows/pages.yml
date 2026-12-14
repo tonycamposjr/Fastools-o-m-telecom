@@ -56,6 +56,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vite build --base=/Fastools-o-m-telecom/
+        env:
+          VITE_STATIC_ONLY: "true"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

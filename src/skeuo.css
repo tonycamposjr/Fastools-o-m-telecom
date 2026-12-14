@@ -1099,21 +1099,46 @@ html.sk-skin .close-modal:active {
 /* ======================= 11. TOAST / SPINNER ======================= */
 html.sk-skin .sk-toast {
   position: fixed;
-  top: 18px;
-  right: 18px;
+  top: auto;
+  bottom: 20px;
+  right: 20px;
   z-index: 10000;
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 13px 20px;
+  max-width: min(440px, calc(100vw - 40px));
+  padding: 12px 16px;
   border-radius: 14px;
   font-weight: 700;
   font-size: 13.5px;
+  line-height: 1.35;
   color: #fff;
   border: 1px solid rgba(0, 0, 0, 0.25);
-  
+
   box-shadow: 0 3px 6px rgba(10, 16, 26, 0.3), 0 14px 30px -10px rgba(10, 16, 26, 0.5);
   animation: skToastIn 0.28s ease;
+}
+
+html.sk-skin .sk-toast-close {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+html.sk-skin .sk-toast-close:hover {
+  background: rgba(255, 255, 255, 0.32);
 }
 
 html.sk-skin .sk-toast--success {
@@ -2959,11 +2984,12 @@ html[data-theme="dark"] .otdr-root {
 
 @media (max-width: 640px) {
   html.sk-skin .sk-toast {
-    top: auto;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    left: 12px;
-    right: 12px;
-    justify-content: center;
+    top: calc(10px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    justify-content: flex-start;
   }
 
   html.sk-skin .app-title {
@@ -3781,9 +3807,46 @@ html.sk-skin [tabindex]:focus-visible {
   box-shadow: var(--nm-flat);
 }
 
+/* Abas mobile Editar / Diagrama (ocultas no desktop) */
+.topo-mobile-tabs {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--sk-chrome-grad);
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+}
+
+.topo-mobile-tab {
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.topo-mobile-tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--nm-flat-sm);
+}
+
 .topo-layout {
   display: grid;
-  grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
   gap: 16px;
   align-items: stretch;
 }
@@ -3794,7 +3857,9 @@ html.sk-skin [tabindex]:focus-visible {
   gap: 14px;
   max-height: calc(100vh - 110px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding-right: 4px;
+  min-width: 0;
 }
 
 .topo-card {
@@ -3803,8 +3868,10 @@ html.sk-skin [tabindex]:focus-visible {
   border-radius: 16px;
   padding: 14px;
   box-shadow: var(--nm-flat-sm);
+  min-width: 0;
 }
 
+.topo-card h2,
 .topo-card h3 {
   margin: 0 0 12px;
   font-size: 14.5px;
@@ -3814,14 +3881,23 @@ html.sk-skin [tabindex]:focus-visible {
   color: var(--fg);
 }
 
+.topo-card h2 i,
 .topo-card h3 i { color: var(--accent); font-size: 15px; }
 
-.topo-hint { font-size: 12px; opacity: 0.75; margin: 6px 0; line-height: 1.45; }
+.topo-hint { font-size: 12px; opacity: 0.78; margin: 6px 0; line-height: 1.45; }
 .topo-hint code { font-size: 11px; padding: 1px 5px; border-radius: 6px; }
 
 .topo-empty { font-size: 13px; font-style: italic; opacity: 0.7; }
 
-/* --- roteadores --- */
+/* --- roteadores + validação inline --- */
+.topo-router-item {
+  margin-bottom: 8px;
+}
+
+.topo-router-item .topo-mini-row {
+  margin-bottom: 0;
+}
+
 .topo-mini-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
@@ -3829,6 +3905,24 @@ html.sk-skin [tabindex]:focus-visible {
   align-items: center;
   margin-bottom: 8px;
 }
+
+.topo-input-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22) !important;
+}
+
+.topo-input-warn {
+  border-color: #f59e0b !important;
+}
+
+.topo-field-msg {
+  font-size: 11.5px;
+  margin: 4px 2px 2px;
+  line-height: 1.35;
+}
+
+.topo-field-msg.error { color: #ef4444; font-weight: 600; }
+.topo-field-msg.warn { color: #d97706; }
 
 .topo-mini-btn {
   border: 1px solid var(--border);
@@ -3856,6 +3950,7 @@ html.sk-skin [tabindex]:focus-visible {
   padding: 12px;
   margin-bottom: 12px;
   background: var(--sk-well-grad);
+  min-width: 0;
 }
 
 .topo-rota-head {
@@ -3867,13 +3962,26 @@ html.sk-skin [tabindex]:focus-visible {
   font-size: 13px;
 }
 
-.topo-mini-actions { display: inline-flex; gap: 4px; }
+.topo-rota-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.topo-mini-actions { display: inline-flex; gap: 4px; flex-shrink: 0; }
 
 .topo-2col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
+
+.topo-2col > * { min-width: 0; }
 
 .topo-check {
   display: flex;
@@ -3885,12 +3993,37 @@ html.sk-skin [tabindex]:focus-visible {
   color: var(--fg);
 }
 
+/* Equipamentos de transmissão em 2 + 1 (Site | Fabricante na 1ª linha; Obs | Ações na 2ª) */
 .topo-eq-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
   align-items: center;
-  margin-bottom: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+}
+
+.topo-eq-row > input:nth-child(3) {
+  grid-column: 1 / 2;
+}
+
+.topo-eq-row > .topo-mini-actions {
+  grid-column: 2 / 3;
+  justify-self: end;
+}
+
+.topo-eq-row.topo-eq-empty {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.topo-eq-empty-note {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: #d97706;
 }
 
 .topo-caixa {
@@ -3950,11 +4083,20 @@ html.sk-skin [tabindex]:focus-visible {
 .topo-form input[type="number"],
 .topo-form select,
 .topo-form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   font-size: 13.5px;
   line-height: 1.45;
   border-radius: 10px;
   box-sizing: border-box;
+}
+
+.topo-form select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topo-form .btn,
@@ -4131,6 +4273,13 @@ html.sk-skin [tabindex]:focus-visible {
   max-height: calc(100vh - 190px);
   flex: 1;
   min-height: 340px;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.topo-viewport.is-panning {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .topo-svg {
@@ -4143,20 +4292,26 @@ html.sk-skin [tabindex]:focus-visible {
 
 /* --- responsivo --- */
 @media (max-width: 980px) {
+  .topo-mobile-tabs { display: grid; }
   .topo-layout { grid-template-columns: 1fr; }
-  .topo-form { max-height: none; }
-  .topo-viewport { max-height: 70vh; }
+  .topo-form { max-height: none; padding-right: 0; }
+  .topo-viewport { max-height: calc(100vh - 230px); min-height: 60vh; }
+  .topo-layout.topo-mobile-editar .topo-preview { display: none; }
+  .topo-layout.topo-mobile-diagrama .topo-form { display: none; }
 }
 
 @media (max-width: 560px) {
   .topo-2col { grid-template-columns: 1fr; }
-  .topo-eq-row { grid-template-columns: minmax(0, 1fr) auto; grid-auto-rows: auto; }
+  .topo-eq-row { grid-template-columns: minmax(0, 1fr); }
+  .topo-eq-row > input:nth-child(3) { grid-column: 1 / -1; }
+  .topo-eq-row > .topo-mini-actions { grid-column: 1 / -1; justify-self: end; }
   .topo-root { padding: 10px; }
+  .topo-zoombar { flex-wrap: wrap; gap: 6px; }
 }
 
 /* ======================================================================
    TRAVA DEFINITIVA — botões das Ações e do Logotipo com métrica única:
-   mesma coluna (1fr), mesma altura (40px), mesmo espaiço (8px).
+   mesma coluna (1fr), mesma altura (40px), mesmo espaço (8px).
    !important em tudo para vencer QUALQUER regra antiga herdeira.
    ====================================================================== */
 .topo-actions,
@@ -4189,19 +4344,37 @@ html.sk-skin [tabindex]:focus-visible {
   flex: none !important;
   height: 40px !important;
   box-sizing: border-box !important;
-  padding: 0 12px !important;
-  font-size: 13.5px !important;
+  padding: 0 10px !important;
+  font-size: 13px !important;
   line-height: 20px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 7px !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
 
 .topo-actions-dl .btn:last-child { grid-column: 1 / -1 !important; }
+
+/* Em telas estreitas (celular), Logotipo quebra em 2 linhas para "Restaurar Vivo" nunca cortar */
+@media (max-width: 560px) {
+  .topo-logo-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .topo-logo-row .topo-logo-preview {
+    grid-column: 1 / -1 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 44px !important;
+  }
+  .topo-actions-grid .btn,
+  .topo-logo-row .btn {
+    padding: 0 8px !important;
+    font-size: 12.5px !important;
+  }
+}
 
 
 

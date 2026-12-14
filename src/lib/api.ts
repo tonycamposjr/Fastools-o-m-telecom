@@ -106,7 +106,21 @@ async function request<T>(path: string, options: { method?: string; body?: unkno
 /* Autenticação                                                        */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Detecta hospedagem estática (ex.: GitHub Pages) onde não há backend `/api`,
+ * evitando requisições 404 desnecessárias no console ao abrir o aplicativo.
+ */
+export function isStaticHost(): boolean {
+  if (import.meta.env.VITE_STATIC_ONLY === 'true') return true;
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  return host.endsWith('.github.io');
+}
+
 export async function fetchMe(): Promise<AuthUser | null> {
+  if (isStaticHost()) {
+    throw new ApiError(503, 'Hospedagem estática — Modo Local ativo');
+  }
   try {
     const me = await request<any>('/api/me');
     // Backend real responde com o objeto da conta; se vier null (ex.: SPA
